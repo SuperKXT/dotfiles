@@ -82,7 +82,7 @@ fi
 if [ ! -f "$HOME/.ssh/config" ]; then
 	echo -e "\n${GREEN}Setting Up SSH config...${NC}"
 	gh extension install mislav/gh-license &>/dev/null
-	gh auth login -p https -s admin:public_key,admin:ssh_signing_key -w
+	gh auth login -p https -s admin:public_key,admin:ssh_signing_key,notifications,delete_repo,project,codespace,admin:gpg_key,write:packages,user,admin:org -w
 	gh config set git_protocol ssh
 	while [[ -z "$ssh_key_label" ]]; do
 		read -rp "Enter a label for the SSH key: " ssh_key_label
