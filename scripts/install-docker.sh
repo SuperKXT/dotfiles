@@ -11,9 +11,10 @@ if ! command -v docker &>/dev/null; then
 	sudo sh get-docker.sh
 	rm ./get-docker.sh
 	sudo usermod -aG docker "$USER"
-	newgrp docker
 	sudo systemctl enable docker.service
 	sudo systemctl enable containerd.service
 fi
 
-~/dotfiles/scripts/install-portainer.sh
+# The docker group only applies from the next login, so run Portainer's setup under it with sg.
+# (newgrp would open an interactive shell and leave this script without the group.)
+sg docker -c ~/dotfiles/scripts/install-portainer.sh
