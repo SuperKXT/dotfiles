@@ -75,6 +75,23 @@ if ! command -v code &>/dev/null; then
 	sudo apt -qq install -y code
 fi
 
+# install claude desktop
+if ! command -v claude-desktop &>/dev/null; then
+	echo -e "\n${GREEN}Installing Claude Desktop...${NC}"
+	claude_key=/usr/share/keyrings/claude-desktop-archive-keyring.asc
+	claude_fingerprint=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+	sudo apt -qq install -y curl gnupg
+	sudo curl -fsSLo "$claude_key" https://downloads.claude.ai/claude-desktop/key.asc
+	if [ "$(gpg --show-keys --with-colons "$claude_key" | awk -F: '$1 == "fpr" { print $10 }')" = "$claude_fingerprint" ]; then
+		echo "deb [arch=amd64,arm64 signed-by=${claude_key}] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
+		sudo apt -qq update &>/dev/null
+		sudo apt -qq install -y claude-desktop
+	else
+		echo "Skipping Claude Desktop: its signing key doesn't match the expected fingerprint"
+		sudo rm -f "$claude_key"
+	fi
+fi
+
 # install remmina
 if ! command -v remmina &>/dev/null; then
 	echo -e "\n${GREEN}Installing Remmina...${NC}"
