@@ -237,7 +237,19 @@ fi
 # install ZapFast
 if [ ! -x "$HOME/.local/bin/zapfast" ]; then
 	echo -e "\n${GREEN}Installing ZapFast...${NC}"
-	install_portable_app "crmne/zapfast" "zapfast"
+	# Start on login in the tray. This is the same file ZapFast's own
+	# "start at login" toggle writes, so the toggle shows it as on.
+	install_portable_app "crmne/zapfast" "zapfast" &&
+		mkdir -p "$HOME/.config/autostart" &&
+		cat >"$HOME/.config/autostart/zapfast.desktop" <<-EOF
+			[Desktop Entry]
+			Type=Application
+			Name=ZapFast
+			Exec=$HOME/.local/bin/zapfast --start-hidden
+			Icon=zapfast
+			Terminal=false
+			X-GNOME-Autostart-enabled=true
+		EOF
 fi
 
 # install wine
