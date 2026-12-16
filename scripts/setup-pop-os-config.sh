@@ -39,14 +39,7 @@ echo -e "\n${GREEN}Copying Wallpaper...${NC}"
 cp ~/dotfiles/wallpapers/wavey-rainbow.jpg ~/wavey-rainbow.jpg
 
 echo -e "\n${GREEN}Setting Up Cosmic Config...${NC}"
-# ! Use the following commands to update the cosmic config in the repo
-# cp -rT ~/.config/cosmic/ ~/dotfiles/config/cosmic/
-# rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicPortal
-# rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicStore
-# rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicPlayer
-# rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicAppList
-# rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicSettingsDaemon
-# rm -f  ~/dotfiles/config/cosmic/com.system76.CosmicSettings.Wallpaper/v1/recent-folders
+# ! Use scripts/copy-cosmic-config.sh to update the cosmic config in the repo
 # The first login writes a full default theme (v2) and per-mode wallpapers. Those
 # defaults would shadow every setting the repo keeps only in v1 (COSMIC falls back
 # to v1 for keys missing from v2), so clear them before copying the repo's config.
