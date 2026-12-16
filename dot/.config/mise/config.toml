@@ -6,6 +6,8 @@ pnpm = "latest"
 # Generates mise's shell completions
 usage = "latest"
 "npm:eas-cli" = "latest"
+# Cloudflare CLI
+"npm:cf" = "latest"
 
 [settings]
 # Let a project's .nvmrc select its Node version

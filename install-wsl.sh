@@ -51,6 +51,13 @@ if ! command -v claude &>/dev/null; then
 	claude auth login
 fi
 
+# Sign in to Cloudflare (cf is installed by mise; signing in through the browser also lets you create an account)
+# whoami exits 0 even when signed out, so read its authenticated field
+if command -v cf &>/dev/null && ! cf auth whoami 2>/dev/null | jq -e .authenticated &>/dev/null; then
+	echo -e "\n${GREEN}Signing in to Cloudflare...${NC}"
+	cf auth login
+fi
+
 if [[ -z "$WSL_DISTRO_NAME" ]]; then
 	echo -e "\n${GREEN}Setting Up UFW firewall...${NC}"
 	sudo ufw enable
@@ -82,7 +89,7 @@ fi
 if [ ! -f "$HOME/.ssh/config" ]; then
 	echo -e "\n${GREEN}Setting Up SSH config...${NC}"
 	gh extension install mislav/gh-license &>/dev/null
-	gh auth login -p https -s admin:public_key,admin:ssh_signing_key -w
+	gh auth login -p https -s admin:public_key,admin:ssh_signing_key,notifications,delete_repo,project,codespace,admin:gpg_key,write:packages,user,admin:org -w
 	gh config set git_protocol ssh
 	while [[ -z "$ssh_key_label" ]]; do
 		read -rp "Enter a label for the SSH key: " ssh_key_label

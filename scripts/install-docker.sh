@@ -39,4 +39,6 @@ if ! command -v docker &>/dev/null; then
 	echo -e "${GREEN}Log out and back in (or run 'newgrp docker') to use docker without sudo.${NC}"
 fi
 
-~/dotfiles/scripts/install-portainer.sh
+# The docker group only applies from the next login, so run Portainer's setup under it with sg.
+# (newgrp would open an interactive shell and leave this script without the group.)
+sg docker -c ~/dotfiles/scripts/install-portainer.sh
