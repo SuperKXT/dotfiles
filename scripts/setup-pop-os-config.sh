@@ -23,6 +23,11 @@ if [ -f "$mimeapps" ] && command -v firefox &>/dev/null; then
 	echo "Default browser: $(xdg-mime query default x-scheme-handler/http)"
 fi
 
+if command -v firefox &>/dev/null; then
+	echo -e "\n${GREEN}Making Firefox follow the system theme...${NC}"
+	~/dotfiles/scripts/setup-firefox-theme.sh
+fi
+
 echo -e "\n${GREEN}Setting Up Pop Launcher Plugins...${NC}"
 mkdir -p ~/.local/share/pop-launcher/plugins/web
 echo '( rules: [ ( matches: ["www"], queries: [(name: "Open Website", query: "http://")] ), ] )' >~/.local/share/pop-launcher/plugins/web/config.ron
@@ -42,4 +47,9 @@ echo -e "\n${GREEN}Setting Up Cosmic Config...${NC}"
 # rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicAppList
 # rm -rf ~/dotfiles/config/cosmic/com.system76.CosmicSettingsDaemon
 # rm -f  ~/dotfiles/config/cosmic/com.system76.CosmicSettings.Wallpaper/v1/recent-folders
+# The first login writes a full default theme (v2) and per-mode wallpapers. Those
+# defaults would shadow every setting the repo keeps only in v1 (COSMIC falls back
+# to v1 for keys missing from v2), so clear them before copying the repo's config.
+rm -rf ~/.config/cosmic/com.system76.CosmicTheme.{Light,Dark}{,.Builder} \
+	~/.config/cosmic/com.system76.CosmicBackground.{Light,Dark}
 cp -rT "$config_folder"/cosmic/ ~/.config/cosmic/
