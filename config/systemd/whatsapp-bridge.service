@@ -1,0 +1,21 @@
+[Unit]
+Description=WhatsApp bridge for the WhatsApp MCP server
+
+[Service]
+# The bridge keeps its session, messages and API token in store/, relative to where it runs
+WorkingDirectory=%h/.local/share/whatsapp-mcp/source/whatsapp-bridge
+ExecStart=%h/.local/share/whatsapp-mcp/source/whatsapp-bridge/whatsapp-bridge
+# Off the default 8080, which dev servers like Keycloak take. scripts/install-whatsapp-mcp.sh points the MCP server here too
+Environment=WHATSAPP_BRIDGE_PORT=8790
+# Nothing listens for its webhooks of incoming messages
+Environment=WEBHOOK_ENABLED=false
+# The name shown in WhatsApp > Linked devices, set when the phone is linked
+Environment="WHATSAPP_DEVICE_NAME=Claude on %H"
+# It logs every message's text at its hard-coded debug level, which would keep a copy of your chats in the
+# journal; its connection state is in its API instead. Crashes go to stderr, which still reaches the journal
+StandardOutput=null
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
