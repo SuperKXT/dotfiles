@@ -51,6 +51,9 @@ if ! command -v claude &>/dev/null; then
 	claude auth login
 fi
 
+# WhatsApp MCP for Claude Code; rerun the script on its own to link WhatsApp again
+scripts/install-whatsapp-mcp.sh
+
 # Sign in to Cloudflare (cf is installed by mise; signing in through the browser also lets you create an account)
 # whoami exits 0 even when signed out, so read its authenticated field
 if command -v cf &>/dev/null && ! cf auth whoami 2>/dev/null | jq -e .authenticated &>/dev/null; then
